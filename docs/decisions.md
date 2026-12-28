@@ -469,3 +469,13 @@ zone 查询抢 `state.results`。代价只在「主机是独立 zone」这种少
 
 测试（`test/pages.test.mjs`）：构建出的每个语言页里，去掉 `<script>` 后每个 `<svg>` 都带 `xmlns`；`src/app.js`
 里所有以字符串拼出的 `<svg` 也都要带。`npm run check -- dig` 在 shell 仓库里检查同一件事（标记部分）。
+
+## 2026-12-28 · 分享组件 v12：移动端横幅被 flex-basis 撑高
+
+同步外壳分享组件 v12（`share.js`/`share.css`/`qr.js` 原样复制，加载参数改为 `?v=12`）。分享结果横幅在 10 种语言里
+都说明「用你的网络测一次，看看差多少」，手机上按钮独占一行、44 px 高。
+
+在 375 px 下实测发现 `share.css` 的 `.ms-recv-t { flex: 1 1 220px }` 在 `max-width: 520px` 切成纵向布局后，220px
+的 flex-basis 变成了高度，横幅被撑到 300 px（文字下方一大块空白，结果被推到更下面）。组件副本按规矩不改，页面
+在 `src/style.css` 的 520 px 媒体查询里用更高优先级覆盖 `.ms-recv > .ms-recv-t { flex: 0 0 auto; }`：实测中文横幅
+300→122 px、俄语 300→143 px，按钮仍为 260×44 px 且不超出 375 px，无横向滚动。外壳修好组件后这条覆盖可以删掉。

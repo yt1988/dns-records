@@ -1911,7 +1911,7 @@
         await sharePromise;
       }
       if (!state.shareCode) return;
-      const mod = await import("/assets/share/share.js?v=11").catch(() => null);
+      const mod = await import("/assets/share/share.js?v=12").catch(() => null);
       if (!mod) {
         window.msShareDown && window.msShareDown();
         return;
@@ -2008,7 +2008,7 @@
       $("verdict").hidden = false;
     }
     function sharedBanner(snap) {
-      import("/assets/share/share.js?v=11").then(({ received }) => {
+      import("/assets/share/share.js?v=12").then(({ received }) => {
         received({
           lang: LANG,
           ts: snap.at,
