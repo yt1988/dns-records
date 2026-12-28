@@ -70,24 +70,24 @@
    a lighter-looking scrollbar is a smaller price than a page turned into a browser-made dark one. */
 
 /* ===== ACCENT: this tool's colors, the only part of this file it edits =====
-   --ink is the accent; --t1…--t5 keep the site-wide meaning; add a tool color in here, never outside. */
+   --ink is the accent; --ink-fg is the text on it; --t1…--t5 keep the site-wide meaning; add a tool color in here, never outside. */
 :root {
   --ink: #1d4ed8;
+  --ink-fg: #ffffff;
   --ok: #15803d;
   --warn: #b45309;
   --bad: #dc2626;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  ) {
-    --bg: #121316;
   --ink: #7aa2ff;
+  --ink-fg: #0b1a3a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
-  : };
 } }
 :root[data-theme="dark"] {
   --ink: #7aa2ff;
+  --ink-fg: #0b1a3a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
@@ -404,10 +404,6 @@ details.raw pre { margin: 8px 0 0; padding: 10px 12px; max-height: 340px; overfl
   .help-pick { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
   .help-pick select { flex: 1; min-width: 0; height: 36px; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; }
   .hint { margin-left: 0; }
-}
-@media (max-width: 520px) {
-  /* share.css v12 turns the shared-result banner into a column; its flex-basis 220px (meant for width) becomes height */
-  .ms-recv > .ms-recv-t { flex: 0 0 auto; }
 }
 @media (pointer: coarse) {
   .chip { min-height: 38px; }

@@ -58,24 +58,24 @@
    a lighter-looking scrollbar is a smaller price than a page turned into a browser-made dark one. */
 
 /* ===== ACCENT: this tool's colors, the only part of this file it edits =====
-   --ink is the accent; --t1…--t5 keep the site-wide meaning; add a tool color in here, never outside. */
+   --ink is the accent; --ink-fg is the text on it; --t1…--t5 keep the site-wide meaning; add a tool color in here, never outside. */
 :root {
   --ink: #1d4ed8;
+  --ink-fg: #ffffff;
   --ok: #15803d;
   --warn: #b45309;
   --bad: #dc2626;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  ) {
-    --bg: #121316;
   --ink: #7aa2ff;
+  --ink-fg: #0b1a3a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
-  : };
 } }
 :root[data-theme="dark"] {
   --ink: #7aa2ff;
+  --ink-fg: #0b1a3a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
